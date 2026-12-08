@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Авто сервис — ремонт и покраска кузова</title>
+  <meta name="description" content="Комплексное обслуживание кузова авто: ремонт и покраска с гарантией до 3-х лет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#top"><span class="logo__mark">А</span>Авто сервис</a>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="menu">
+      <a href="#services">Услуги</a>
+      <a href="#team">Отзывы</a>
+      <a href="#before-after">О нас</a>
+      <a href="#calc">Магазин запчастей</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero" id="hero">
+    <!-- Слайдер: три картинки и три заголовка. Тексты слайдов — в data-title у кнопок-точек -->
+    <div class="hero__slides">
+      <img class="hero__img hero__img--main is-active" src="images/hero.jpg" alt="Белый автомобиль в ремонтном боксе">
+      <img class="hero__img hero__img--side hero__img--car" src="images/posle.jpg" alt="Синий автомобиль после покраски">
+      <img class="hero__img hero__img--side hero__img--booth" src="images/pokraska.jpg" alt="Покраска автомобиля в камере">
+      <div class="hero__dots" id="hero-dots">
+        <button type="button" class="is-active" aria-label="Слайд 1" data-title="Комплексное обслуживание кузова авто|Ремонт и покраска|с гарантией до 3-х лет"></button>
+        <button type="button" aria-label="Слайд 2" data-title="Покраска любой сложности|Подбор цвета по коду|Блеск как у нового авто"></button>
+        <button type="button" aria-label="Слайд 3" data-title="Своя покрасочная камера|Ровный слой без пыли|Работаем без выходных"></button>
+      </div>
+    </div>
+    <h1 class="hero__title"><span id="hero-text">Комплексное обслуживание кузова авто<br>Ремонт и покраска<br>с гарантией до 3-х лет</span></h1>
+    <a class="btn hero__btn" href="#calc">Записаться на бесплатный осмотр</a>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="container services" id="services">
+    <article class="service">
+      <img src="images/pokraska.jpg" alt="Покраска автомобиля в камере">
+      <h2 class="service__name">Покраска</h2>
+    </article>
+    <article class="service">
+      <img src="images/remont.jpg" alt="Мастер ремонтирует двигатель">
+      <h2 class="service__name">Ремонт</h2>
+    </article>
+    <article class="service">
+      <img src="images/osmotr.jpg" alt="Осмотр автомобиля на подъёмнике">
+      <h2 class="service__name">Осмотр</h2>
+    </article>
+  </section>
+
+  <!-- СПЕЦИАЛИСТЫ (все данные — примеры, замените на настоящие) -->
+  <section class="container" id="team">
+    <div class="panel team">
+      <h2 class="title">Наши специалисты</h2>
+      <div class="team__grid">
+        <article class="person">
+          <img class="person__photo" src="images/master-1.jpg" alt="Фото специалиста">
+          <div>
+            <h3 class="person__name">Алексей Иванов (пример)</h3>
+            <p class="person__role">Директор автосервиса</p>
+            <p class="rating"><span class="stars" style="--n:5" aria-label="Оценка 5 из 5"></span> 45 отзывов</p>
+            <p><b>Образование:</b> колледж, год выпуска (пример)</p>
+            <p><b>Опыт и достижения:</b> в автосервисе с 2010 г. (пример)</p>
+            <a class="phone" href="tel:+996000000001">+996 (000) 00-00-01</a>
+          </div>
+        </article>
+        <article class="person">
+          <img class="person__photo" src="images/master-2.jpg" alt="Фото специалиста">
+          <div>
+            <h3 class="person__name">Денис Петров (пример)</h3>
+            <p class="person__role">Мастер кузовного ремонта</p>
+            <p class="rating"><span class="stars" style="--n:5" aria-label="Оценка 5 из 5"></span> 25 отзывов</p>
+            <p><b>Образование:</b> колледж, год выпуска (пример)</p>
+            <p><b>Опыт и достижения:</b> в профессии с 2002 г. (пример)</p>
+            <a class="phone" href="tel:+996000000002">+996 (000) 00-00-02</a>
+          </div>
+        </article>
+        <article class="person">
+          <img class="person__photo" src="images/master-3.jpg" alt="Фото специалиста">
+          <div>
+            <h3 class="person__name">Максим Сидоров (пример)</h3>
+            <p class="person__role">Автослесарь</p>
+            <p class="rating"><span class="stars" style="--n:4" aria-label="Оценка 4 из 5"></span> 24 отзыва</p>
+            <p><b>Образование:</b> колледж, год выпуска (пример)</p>
+            <p><b>Опыт и достижения:</b> в профессии с 2012 г. (пример)</p>
+            <a class="phone" href="tel:+996000000003">+996 (000) 00-00-03</a>
+          </div>
+        </article>
+        <article class="person">
+          <img class="person__photo" src="images/master-4.jpg" alt="Фото специалиста">
+          <div>
+            <h3 class="person__name">Сергей Смирнов (пример)</h3>
+            <p class="person__role">Автомаляр</p>
+            <p class="rating"><span class="stars" style="--n:3" aria-label="Оценка 3 из 5"></span> 15 отзывов</p>
+            <p><b>Образование:</b> колледж, год выпуска (пример)</p>
+            <p><b>Опыт и достижения:</b> в профессии с 2007 г. (пример)</p>
+            <a class="phone" href="tel:+996000000004">+996 (000) 00-00-04</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТА + ФОРМА -->
+  <section class="container split" id="calc">
+    <div class="panel map-panel">
+      <h2 class="caption">Сервисные автотехнические центры «Авто сервис»</h2>
+      <div class="map" id="map" aria-label="Карта с тремя адресами сервисов"></div>
+      <!-- Адреса ниже — примеры. Чтобы поменять: исправьте текст кнопки и её точку на карте (data-lat, data-lon) -->
+      <div class="addresses" id="addresses">
+        <button type="button" data-lat="55.7591" data-lon="37.6118" data-name="Центр (пример)" data-addr="Москва, Тверская улица, 7"><b>Центр (пример)</b>Тверская улица, 7</button>
+        <button type="button" data-lat="55.7108" data-lon="37.5849" data-name="Юг (пример)" data-addr="Москва, Ленинский проспект, 30"><b>Юг (пример)</b>Ленинский проспект, 30</button>
+        <button type="button" data-lat="55.8052" data-lon="37.6377" data-name="Север (пример)" data-addr="Москва, проспект Мира, 100"><b>Север (пример)</b>проспект Мира, 100</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="title title--upper">Узнать точную стоимость техобслуживания вашего авто с нашими материалами очень просто.</h2>
+      <p class="form-sub">Заполните эту форму, и наш консультант подготовит точный расчёт</p>
+      <form class="form" id="calc-form" novalidate>
+        <label class="field f-brand">Марка*<input name="brand" type="text" required></label>
+        <label class="field f-model">Модель*<input name="model" type="text" required></label>
+        <label class="field f-year">Год выпуска*<input name="year" type="text" inputmode="numeric" required></label>
+        <label class="field f-power">Мощность двигателя*<input name="power" type="text" required></label>
+        <label class="field f-gear">Коробка*
+          <select name="gearbox" required>
+            <option value="">не выбрано</option>
+            <option>Механика</option>
+            <option>Автомат</option>
+            <option>Робот</option>
+            <option>Вариатор</option>
+          </select>
+        </label>
+        <label class="field f-vin">17-ти значный VIN код<input name="vin" type="text" maxlength="17" placeholder="XXXXXXXXXXXXXXXXX"></label>
+        <div class="f-two">
+          <label class="field">Объём двиг.<input name="volume" type="text"></label>
+          <label class="field">Пробег<input name="mileage" type="text" inputmode="numeric"></label>
+        </div>
+        <label class="field f-phone">Телефон*<input name="phone" type="tel" required></label>
+        <label class="field f-mail">E-mail*<input name="email" type="email" required></label>
+        <label class="field f-comment">Ваш комментарий<textarea name="comment" placeholder="Например: хочу поменять задние колодки"></textarea></label>
+        <button class="btn f-submit" type="submit">Заказать расчёт</button>
+        <p class="form-msg" id="form-msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ДО / ПОСЛЕ -->
+  <section class="container" id="before-after">
+    <div class="ba" id="ba" style="--pos:50%">
+      <img class="ba__img" src="images/do.jpg" alt="Автомобиль до ремонта: тусклая краска">
+      <div class="ba__after"><img class="ba__img" src="images/posle.jpg" alt="Автомобиль после ремонта: блестящая краска"></div>
+      <div class="ba__line"><span class="ba__knob">‹ ›</span></div>
+      <div class="ba__label ba__label--before"><strong>До</strong>Потёртости, сколы и тусклая краска — рано или поздно это случается с каждым авто.</div>
+      <div class="ba__label ba__label--after"><strong>После</strong>Ровный цвет и блеск, как у новой машины.</div>
+      <input class="ba__range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Ползунок сравнения «до» и «после»">
+    </div>
+  </section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="footer" id="contacts">
+  <div class="container footer__top">
+    <a class="logo" href="#top"><span class="logo__mark">А</span>Авто сервис</a>
+    <nav class="nav nav--footer">
+      <a href="#services">Услуги</a>
+      <a href="#team">Отзывы</a>
+      <a href="#before-after">О нас</a>
+      <a href="#calc">Магазин запчастей</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+  <div class="container footer__main">
+    <div class="footer__left">
+      <div class="footer__pair">
+        <div>
+          <h3 class="caption caption--left">Мобильное приложение</h3>
+          <div class="pills"><span>iOS</span><span>Android</span></div>
+        </div>
+        <div>
+          <h3 class="caption caption--left">Принимаем к оплате</h3>
+          <div class="pills"><span>Карта</span><span>Наличные</span></div>
+        </div>
+      </div>
+      <h3 class="caption caption--left">Будьте в курсе новостей и предложений!</h3>
+      <form class="subscribe" id="sub-form" novalidate>
+        <input type="email" placeholder="Введите свой e-mail" aria-label="E-mail для подписки">
+        <button type="submit">Подписаться</button>
+        <span class="socials"><span>IG</span><span>TG</span><span>WA</span></span>
+      </form>
+      <p class="form-msg" id="sub-msg" role="status" hidden></p>
+    </div>
+    <ul class="brands">
+      <li>Acura</li><li>Audi</li><li>BMW</li><li>Cadillac</li><li>Chevrolet</li><li>Chrysler</li><li>Citroen</li>
+      <li>Datsun</li><li>Dodge</li><li>Fiat</li><li>Ford</li><li>GMC</li><li>Honda</li><li>Hummer</li>
+      <li>Hyundai</li><li>Infiniti</li><li>Jaguar</li><li>Jeep</li><li>Kia</li><li>Lada</li><li>Land Rover</li>
+      <li>Lexus</li><li>Mazda</li><li>Mercedes</li><li>Mini</li><li>Mitsubishi</li><li>Nissan</li><li>Opel</li><li>Peugeot</li>
+      <li>Porsche</li><li>Renault</li><li>Seat</li><li>Skoda</li><li>Smart</li><li>SsangYong</li>
+      <li>Subaru</li><li>Suzuki</li><li>Tesla</li><li>Toyota</li><li>Volkswagen</li><li>Volvo</li>
+    </ul>
+  </div>
+  <div class="footer__bar">© Ваш автосервис, 2026</div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
